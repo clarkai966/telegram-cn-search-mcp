@@ -35,3 +35,7 @@
 
 - 📚 **每日自动更新的纯净中文 Telegram 频道总目录**：[Awesome-Telegram-Chinese-AI-Web3-Tech](https://github.com/clarkai966/Awesome-Telegram-Chinese-AI-Web3-Tech)
 - 🌐 **网页版在线目录**：[https://clarkai966.github.io/Awesome-Telegram-Chinese-AI-Web3-Tech/](https://clarkai966.github.io/Awesome-Telegram-Chinese-AI-Web3-Tech/)
+
+## 🧪 Glama MCP Directory & Online Inspector
+
+You can browse this server's tools, check its quality score on the [Glama MCP Servers Directory](https://glama.ai/mcp/servers/@clarkai966/telegram-cn-search-mcp), and test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
