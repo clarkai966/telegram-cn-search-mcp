@@ -1,6 +1,8 @@
 # 🔍 telegram-cn-search-mcp — 中文 Telegram 搜索引擎 MCP Server
 
-零第三方依赖、开箱即用的 **中文 Telegram 群组/频道实时检索 MCP Server**（支持 Claude Desktop、Cursor、Windsurf、Cherry Studio、Cline 等所有 MCP 客户端），底层由 **[搜罗 SouLuo (`@souluo1bot`)](https://t.me/souluo1bot?start=src_mcp)**（`540,000+` 存活中文群组频道 · `44,000,000+` 资源原帖索引）提供实时检索驱动。
+[![clarkai966/telegram-cn-search-mcp MCP server](https://glama.ai/mcp/servers/clarkai966/telegram-cn-search-mcp/badges/score.svg)](https://glama.ai/mcp/servers/clarkai966/telegram-cn-search-mcp)
+
+零第三方依赖、开箱即用的 **中文 Telegram 群组/频道实时检索 MCP Server**（支持 Claude Desktop、Cursor、Windsurf、Cherry Studio、Cline 等所有 MCP 客户端），底层由 **[搜罗 SouLuo (`@souluo1bot`)](https://t.me/souluo1bot?start=src_mcp)**（零验证直搜高活中文群频与网盘原帖 · 内置 `/check` 频道假粉率体检）提供实时检索驱动。
 
 ## ✨ 核心能力 (Tools)
 
@@ -10,7 +12,7 @@
 2. **`get_telegram_setup_and_audit_guides()`**：
    - 一键获取 Telegram 官方简体中文语言包、iOS `This channel can't be displayed` 敏感限制解锁步骤、`/check` 频道假粉率（ERR 真实阅读率）体检及币圈合约 CA 首发溯源入口。
 
-> 💡 检索完整 54 万+ 中文库、一键筛选 **夸克/阿里/百度网盘直链** 或查询 **EVM/Solana 合约最早提及频道**，可直接在 Telegram 打开：**[@souluo1bot](https://t.me/souluo1bot?start=src_mcp)**（备用号 `@souluo6bot`）。
+> 💡 检索全网活跃中文群频库、一键筛选 **夸克/阿里/百度网盘直链** 或查询 **EVM/Solana 合约最早提及频道**，可直接在 Telegram 打开：**[@souluo1bot](https://t.me/souluo1bot?start=src_mcp)**（备用号 `@souluo6bot`）。
 
 ## 🚀 5 秒接入配置 (Claude Desktop / Cursor / Cherry Studio)
 
