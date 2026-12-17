@@ -4,13 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "telegram-cn-search-mcp"
-version = "0.1.0"
-description = "MCP Server for searching 540,000+ Chinese Telegram groups, channels, AI/Web3 communities, and guides via SouLuo (@souluo1bot)"
+version = "0.1.1"
+description = "MCP Server for searching verified active Chinese Telegram channels, groups, AI/Web3 communities, and channel authenticity guides via SouLuo (@souluo1bot)"
 readme = "README.md"
 requires-python = ">=3.10"
-license = {text = "MIT"}
+license = {file = "LICENSE"}
 keywords = ["mcp", "telegram", "chinese", "search", "web3", "claude", "cursor"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/clarkai966/telegram-cn-search-mcp"
+Repository = "https://github.com/clarkai966/telegram-cn-search-mcp"
+Issues = "https://github.com/clarkai966/telegram-cn-search-mcp/issues"
 
 [project.scripts]
 telegram-cn-search-mcp = "telegram_cn_search_mcp.server:main"

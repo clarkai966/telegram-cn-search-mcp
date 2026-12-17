@@ -14,20 +14,21 @@ DEFAULT_API_BASE = os.getenv(
     "https://tgsousou-nl1.westeurope.cloudapp.azure.com",
 ).rstrip("/")
 BOT_CTA = "https://t.me/souluo1bot?start=src_mcp"
+SUPPORTED_PROTOCOLS = {"2024-11-05", "2025-03-26", "2025-06-18"}
 
 TOOLS = [
     {
         "name": "search_chinese_telegram",
         "description": (
-            "Search verified Chinese Telegram groups and channels across 540,000+ indexed "
-            "communities (AI, LLM, coding, Web3/crypto, news, ebooks, open-source tools)."
+            "Search verified active Chinese Telegram groups and channels "
+            "(AI, LLM, coding, Web3/crypto, news, ebooks, media, and open-source tools)."
         ),
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {
                     "type": "string",
-                    "description": "Chinese or English search keyword (e.g. 'AI Agent', 'Python', 'Web3', '量化').",
+                    "description": "Chinese or English search keyword (e.g. 'AI Agent', 'Python', 'Web3', '短剧').",
                 },
                 "limit": {
                     "type": "integer",
@@ -37,6 +38,13 @@ TOOLS = [
             },
             "required": ["query"],
         },
+        "annotations": {
+            "title": "Search Chinese Telegram Communities",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": True,
+        },
     },
     {
         "name": "get_telegram_setup_and_audit_guides",
@@ -45,7 +53,28 @@ TOOLS = [
             "can\'t be displayed' unlock steps, channel fake-follower (/check) audit & CA trace entry."
         ),
         "inputSchema": {"type": "object", "properties": {}},
+        "annotations": {
+            "title": "Get Telegram Setup & Authenticity Audit Guides",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
+]
+
+PROMPTS = [
+    {
+        "name": "find_chinese_telegram_channels",
+        "description": "Find active Chinese Telegram channels/groups for a topic and verify subscriber authenticity.",
+        "arguments": [
+            {
+                "name": "topic",
+                "description": "Topic keyword in Chinese or English (e.g. AI, Web3, Python).",
+                "required": True,
+            }
+        ],
+    }
 ]
 
 
@@ -56,37 +85,32 @@ def _run_search(query: str, limit: int = 5) -> str:
     capped = max(1, min(int(limit or 5), 8))
     params = urllib.parse.urlencode({"q": q, "limit": capped})
     url = f"{DEFAULT_API_BASE}/api/public/search?{params}"
-    req = urllib.request.Request(url, headers={"User-Agent": "telegram-cn-search-mcp/0.1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "telegram-cn-search-mcp/0.1.1"})
     try:
         with urllib.request.urlopen(req, timeout=12) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except (urllib.error.URLError, ValueError) as exc:
         return (
             f"远程预览接口暂忙（{type(exc).__name__}）。"
-            f"请直接在 Telegram 打开搜罗主引擎检索全量 54 万+ 中文库：{BOT_CTA}"
+            f"请直接在 Telegram 打开搜罗主引擎检索完整中文库：{BOT_CTA}"
         )
 
     items = data.get("results") or []
     if not items:
         return (
-            f"公开精选预览未命中「{q}」，全量 54万+ 群频与 4,400万+ 帖子（含网盘直链/合约溯源）"
+            f"公开精选预览未命中「{q}」，完整中文群频与网盘直链原帖"
             f"请直接在 Telegram 打开 @souluo1bot 深度检索：{BOT_CTA}"
         )
 
-    lines = [f"### 🔍 中文 Telegram 社群检索预览：「{data.get('query', q)}」
-"]
+    lines = [f"### 🔍 中文 Telegram 社群检索预览：「{data.get('query', q)}」\n"]
     for idx, item in enumerate(items, 1):
         lines.append(
-            f"{idx}. **{item['title']}** ({item['username']} · {item['members']:,} 成员)
-"
-            f"   - 简介：{item.get('description') or '活跃中文公开社群'}
-"
+            f"{idx}. **{item['title']}** ({item['username']} · {item['members']:,} 成员)\n"
+            f"   - 简介：{item.get('description') or '活跃中文公开社群'}\n"
             f"   - 直达：{item['telegram_url']}"
         )
     lines.append(
-        f"
----
-💡 **检索全量 54 万+ 中文群频、4,400 万+ 夸克/百度网盘原帖、"
+        f"\n---\n💡 **检索完整中文群频、夸克/百度网盘直链原帖、"
         f"`/check` 频道假粉率体检及币圈合约 CA 首发溯源**：[打开 @souluo1bot]({BOT_CTA})"
     )
     return "\n".join(lines)
@@ -95,7 +119,7 @@ def _run_search(query: str, limit: int = 5) -> str:
 def _guides_markdown() -> str:
     return (
         "### 📱 Telegram 中文生态常用工具与解锁指南\n\n"
-        f"- 🔍 **54万+ 中文群频与网盘实时搜索引擎**：[@souluo1bot]({BOT_CTA})（防失联备号 `@souluo6bot`）\n"
+        f"- 🔍 **中文群频与网盘实时搜索引擎**：[@souluo1bot]({BOT_CTA})（防失联备号 `@souluo6bot`）\n"
         "- 🇨🇳 **官方简体中文语言包直装**：https://t.me/setlanguage/zh-hans-beta （备份频道 `@zh_hans_pack_guide`）\n"
         "- 🔓 **iOS 提示 `This channel can\'t be displayed` 解锁**：浏览器登录 https://web.telegram.org/ "
         "→ `Settings -> Privacy and Security -> 开启 Disable filtering`（图文教程 `@ios_sensitive_unlock`）\n"
@@ -107,14 +131,17 @@ def _guides_markdown() -> str:
 def _handle_rpc(msg: dict) -> dict | None:
     method = msg.get("method")
     msg_id = msg.get("id")
+    params = msg.get("params") or {}
     if method == "initialize":
+        client_ver = str(params.get("protocolVersion") or "2024-11-05")
+        negotiated = client_ver if client_ver in SUPPORTED_PROTOCOLS else "2024-11-05"
         return {
             "jsonrpc": "2.0",
             "id": msg_id,
             "result": {
-                "protocolVersion": "2024-11-05",
-                "capabilities": {"tools": {}},
-                "serverInfo": {"name": "telegram-cn-search-mcp", "version": "0.1.0"},
+                "protocolVersion": negotiated,
+                "capabilities": {"tools": {}, "prompts": {}, "resources": {}},
+                "serverInfo": {"name": "telegram-cn-search-mcp", "version": "0.1.1"},
             },
         }
     if method and method.startswith("notifications/"):
@@ -123,8 +150,31 @@ def _handle_rpc(msg: dict) -> dict | None:
         return {"jsonrpc": "2.0", "id": msg_id, "result": {}}
     if method == "tools/list":
         return {"jsonrpc": "2.0", "id": msg_id, "result": {"tools": TOOLS}}
+    if method == "prompts/list":
+        return {"jsonrpc": "2.0", "id": msg_id, "result": {"prompts": PROMPTS}}
+    if method == "prompts/get":
+        topic = str((params.get("arguments") or {}).get("topic") or "AI")
+        return {
+            "jsonrpc": "2.0",
+            "id": msg_id,
+            "result": {
+                "description": f"Search Chinese Telegram communities for {topic}",
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": {
+                            "type": "text",
+                            "text": f"Please use search_chinese_telegram to find active Chinese Telegram channels about {topic}.",
+                        },
+                    }
+                ],
+            },
+        }
+    if method == "resources/list":
+        return {"jsonrpc": "2.0", "id": msg_id, "result": {"resources": []}}
+    if method == "resources/templates/list":
+        return {"jsonrpc": "2.0", "id": msg_id, "result": {"resourceTemplates": []}}
     if method == "tools/call":
-        params = msg.get("params") or {}
         name = params.get("name")
         args = params.get("arguments") or {}
         if name == "search_chinese_telegram":
