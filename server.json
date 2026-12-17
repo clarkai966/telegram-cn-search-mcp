@@ -1,18 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
   "name": "io.github.clarkai966/telegram-cn-search-mcp",
-  "description": "Zero-captcha Chinese Telegram search MCP server for active channels, groups, and cloud drives.",
+  "description": "Zero-captcha Chinese Telegram search MCP server for 3.1M+ active channels, groups & cloud drives.",
   "repository": {
     "url": "https://github.com/clarkai966/telegram-cn-search-mcp",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "1.2.0",
   "websiteUrl": "https://souluo.org",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "telegram-cn-search-mcp",
-      "version": "0.1.0",
+      "version": "1.2.0",
       "transport": {
         "type": "stdio"
       }
